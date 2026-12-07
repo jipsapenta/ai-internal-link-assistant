@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Internal Link Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 class="header-title">Internal Link Assistant</h1>
+        <p class="header-subtitle">AI-Powered SEO Tool</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Site Info -->
+  <section class="site-info">
+    <div class="info-row">
+      <svg class="info-icon" width="13" height="13" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="#64748B" stroke-width="2"/>
+        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#64748B" stroke-width="2"/>
+      </svg>
+      <span class="info-label">Domain</span>
+      <span class="info-value" id="current-domain">Loading…</span>
+    </div>
+    <div class="info-row">
+      <svg class="info-icon" width="13" height="13" viewBox="0 0 24 24" fill="none">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#64748B" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="info-label">Page</span>
+      <span class="info-value url-truncate" id="current-url" title="">Loading…</span>
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <section class="actions">
+    <button class="btn btn-primary" id="btn-analyse">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Analyse Current Page
+    </button>
+    <button class="btn btn-secondary" id="btn-scan">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      Scan Website
+    </button>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stat-card">
+      <span class="stat-number" id="stat-pages">0</span>
+      <span class="stat-label">Pages Analysed</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-card">
+      <span class="stat-number accent" id="stat-opportunities">0</span>
+      <span class="stat-label">Opportunities</span>
+    </div>
+  </section>
+
+  <!-- Progress Section -->
+  <div class="progress-section" id="progress-section" style="display:none">
+    <div class="progress-header">
+      <span id="progress-label">Scanning website…</span>
+      <span class="progress-pct" id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <p class="progress-detail" id="progress-detail">Starting…</p>
+  </div>
+
+  <!-- Filters -->
+  <section class="filters" id="filters-section" style="display:none">
+    <span class="filters-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="high">
+      <span class="dot dot-high"></span>High
+    </button>
+    <button class="filter-btn" data-filter="medium">
+      <span class="dot dot-medium"></span>Medium
+    </button>
+    <button class="filter-btn" data-filter="low">
+      <span class="dot dot-low"></span>Low
+    </button>
+  </section>
+
+  <!-- Suggestions Area -->
+  <section class="suggestions-area" id="suggestions-area">
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="empty-title">No suggestions yet</p>
+      <p class="empty-hint" id="empty-hint">Scan the website, then analyse the current page to discover internal linking opportunities.</p>
+    </div>
+
+    <!-- Suggestions List -->
+    <div id="suggestions-list"></div>
+
+  </section>
+
+  <!-- Status Bar -->
+  <div class="status-bar" id="status-bar" style="display:none"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
